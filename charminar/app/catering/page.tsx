@@ -3,6 +3,7 @@ import { Phone, Mail, ArrowRight, CheckCircle } from "lucide-react";
 import FadeInView from "@/components/effects/FadeInView";
 import SectionHeader from "@/components/shared/SectionHeader";
 import CateringForm from "@/components/catering/CateringForm";
+import SpiceMarquee from "@/components/effects/SpiceMarquee";
 
 export const metadata: Metadata = {
   title: "Catering",
@@ -118,6 +119,32 @@ export default function CateringPage() {
         </div>
         <div className="absolute bottom-0 left-0 right-0 h-8 bg-gradient-to-b from-transparent to-charcoal-850" />
       </section>
+
+      {/* Stats strip */}
+      <div className="bg-charcoal-700/60 border-y border-gold-500/15">
+        <div className="max-w-7xl mx-auto px-6 py-6">
+          <div className="flex flex-wrap justify-center md:justify-between gap-8">
+            {[
+              { value: "500+", label: "Events Catered" },
+              { value: "15+", label: "Years Experience" },
+              { value: "20–500+", label: "Guest Range" },
+              { value: "100%", label: "Custom Menus" },
+            ].map(({ value, label }) => (
+              <div key={label} className="text-center">
+                <p
+                  className="text-gold-400 text-2xl font-bold"
+                  style={{ fontFamily: "var(--font-playfair)" }}
+                >
+                  {value}
+                </p>
+                <p className="text-cream-400/50 text-xs tracking-widest uppercase mt-0.5">
+                  {label}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
 
       {/* Occasions */}
       <section className="py-20 bg-charcoal-850">
@@ -277,6 +304,11 @@ export default function CateringPage() {
           </div>
         </div>
       </section>
+
+      {/* Marquee */}
+      <div className="bg-charcoal-800 border-y border-gold-500/10">
+        <SpiceMarquee direction="right" speed={45} />
+      </div>
 
       {/* Inquiry form */}
       <section id="inquiry" className="py-24 bg-charcoal-900 scroll-mt-20">

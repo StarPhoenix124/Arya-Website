@@ -78,8 +78,29 @@ export default function MenuPage() {
             </p>
           </FadeInView>
           <FadeInView delay={0.28}>
-            <p className="text-cream-400/40 text-xs tracking-wide mt-4">
-              18% gratuity added for parties of 6 or more. 
+            <div className="mt-6 inline-flex flex-wrap justify-center gap-4">
+              {[
+                { icon: "🌱", label: "Vegan" },
+                { icon: "🌶️", label: "Spicy" },
+                { icon: "🔥", label: "Hot" },
+                { icon: "🥜", label: "Nuts" },
+                { icon: "GF", label: "Gluten Free" },
+                { icon: "👑", label: "Signature" },
+                { icon: "✨", label: "Newly Added" },
+              ].map(({ icon, label }) => (
+                <div
+                  key={label}
+                  className="flex items-center gap-2 text-xs text-cream-400/45"
+                >
+                  <span className="text-sm leading-none">{icon}</span>
+                  <span className="tracking-wide">{label}</span>
+                </div>
+              ))}
+            </div>
+          </FadeInView>
+          <FadeInView delay={0.35}>
+            <p className="text-cream-400/30 text-xs tracking-wide mt-5 max-w-md mx-auto">
+              18% gratuity added for parties of 6 or more.
               Allergen info: dishes may contain dairy, egg, wheat, soybean, nuts, fish, or shellfish.
             </p>
           </FadeInView>

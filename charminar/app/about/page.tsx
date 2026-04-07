@@ -4,6 +4,8 @@ import { ArrowRight } from "lucide-react";
 import FadeInView from "@/components/effects/FadeInView";
 import SectionHeader from "@/components/shared/SectionHeader";
 import ParallaxSection from "@/components/effects/ParallaxSection";
+import SpiceGrid from "@/components/about/SpiceGrid";
+import SpiceMarquee from "@/components/effects/SpiceMarquee";
 
 export const metadata: Metadata = {
   title: "Our Story",
@@ -203,6 +205,14 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      {/* Spice vocabulary */}
+      <SpiceGrid />
+
+      {/* Marquee */}
+      <div className="bg-charcoal-900 border-y border-gold-500/10">
+        <SpiceMarquee speed={50} />
+      </div>
 
       {/* CTA */}
       <section className="py-20 bg-charcoal-900">
