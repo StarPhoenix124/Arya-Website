@@ -4,6 +4,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ScrollProgress from "@/components/effects/ScrollProgress";
 import BackToTop from "@/components/effects/BackToTop";
+import PageTransition from "@/components/effects/PageTransition";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.charminarsd.com"),
@@ -125,7 +126,9 @@ export default function RootLayout({
       <body className="min-h-screen flex flex-col">
         <ScrollProgress />
         <Navbar />
-        <main className="flex-1">{children}</main>
+        <main className="flex-1">
+          <PageTransition>{children}</PageTransition>
+        </main>
         <Footer />
         <BackToTop />
       </body>

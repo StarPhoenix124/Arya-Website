@@ -8,13 +8,14 @@ import FadeInView from "@/components/effects/FadeInView";
 import SectionHeader from "@/components/shared/SectionHeader";
 import SteamEffect from "@/components/effects/SteamEffect";
 
-const spiceColors = {
+const spiceColors: Record<string, string> = {
   hot: "#C62828",
   spicy: "#E8732A",
   vegan: "#4CAF50",
   glutenFree: "#C9A227",
   nuts: "#8D6E63",
   vegetarian: "#66BB6A",
+  signature: "#C9A227",
 };
 
 // Placeholder food colors per category

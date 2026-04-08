@@ -11,7 +11,8 @@ export type DietaryTag =
   | "glutenFree"
   | "nuts"
   | "spicy"
-  | "hot";
+  | "hot"
+  | "signature";
 
 export interface MenuItem {
   id: string;
@@ -26,7 +27,7 @@ export interface MenuItem {
 export interface MenuCategory {
   id: string;
   name: string;
-  type: "veg" | "non-veg" | "bread" | "biryani" | "sides" | "mixed";
+  type: "veg" | "non-veg" | "bread" | "biryani" | "sides" | "mixed" | "feast" | "dessert";
   items: MenuItem[];
 }
 
@@ -712,10 +713,10 @@ const riceAndSides: MenuCategory = {
     },
     {
       id: "rs-04",
-      name: "Mango Lassi",
-      description: "Rich, chilled yogurt drink blended with sweet Alphonso mango.",
-      price: 4.99,
-      tags: ["glutenFree"],
+      name: "Mirchi Ka Salan",
+      description: "Hyderabadi green chili curry in a tangy peanut-sesame gravy — the classic biryani companion.",
+      price: 5.99,
+      tags: ["vegan", "glutenFree", "nuts", "spicy"],
     },
     {
       id: "rs-05",
@@ -734,6 +735,136 @@ const riceAndSides: MenuCategory = {
   ],
 };
 
+// ── FAMILY FEAST COMBOS ─────────────────────────────────────
+const familyFeasts: MenuCategory = {
+  id: "family-feasts",
+  name: "Family Feasts",
+  type: "feast",
+  items: [
+    {
+      id: "ff-01",
+      name: "Vegetarian Family Feast",
+      description: "Paneer Butter Masala, Dal Tadka, Chana Masala, Jeera Rice, 4 Naan, Raita — feeds 4–5.",
+      price: 64.99,
+      tags: ["vegetarian"],
+      featured: true,
+    },
+    {
+      id: "ff-02",
+      name: "Chicken Family Feast",
+      description: "Butter Chicken, Chicken Tikka Masala, Dal Tadka, Jeera Rice, 4 Naan, Raita — feeds 4–5.",
+      price: 74.99,
+      tags: [],
+      featured: true,
+    },
+    {
+      id: "ff-03",
+      name: "Biryani Family Feast",
+      description: "Full tray Chicken Biryani, Mirchi Ka Salan, Raita, Mixed Pickle, Papad — feeds 4–6.",
+      price: 69.99,
+      tags: ["glutenFree"],
+    },
+    {
+      id: "ff-04",
+      name: "Grand Non-Veg Feast",
+      description: "Goat Biryani, Butter Chicken, Tandoori Chicken, 2 Sides, 6 Naan, Dessert — feeds 6–8.",
+      price: 119.99,
+      tags: [],
+      featured: true,
+    },
+    {
+      id: "ff-05",
+      name: "Kebab Platter for Two",
+      description: "Tandoori Chicken, Malai Kebab, Lamb Sheekh Kebab, Mint Chutney, 2 Naan.",
+      price: 39.99,
+      tags: [],
+    },
+  ],
+};
+
+// ── DESSERTS & DRINKS ───────────────────────────────────────
+const dessertsAndDrinks: MenuCategory = {
+  id: "desserts-drinks",
+  name: "Desserts & Drinks",
+  type: "dessert",
+  items: [
+    {
+      id: "dd-01",
+      name: "Gulab Jamun (2 Pcs)",
+      description: "Golden milk-solid dumplings soaked in warm rose-cardamom syrup.",
+      price: 5.99,
+      tags: ["vegetarian"],
+      featured: true,
+    },
+    {
+      id: "dd-02",
+      name: "Ras Malai (2 Pcs)",
+      description: "Soft paneer discs immersed in chilled saffron-pistachio milk.",
+      price: 6.99,
+      tags: ["vegetarian", "nuts"],
+    },
+    {
+      id: "dd-03",
+      name: "Kheer",
+      description: "Creamy basmati rice pudding slow-cooked with cardamom, saffron, and almonds.",
+      price: 5.99,
+      tags: ["vegetarian", "nuts", "glutenFree"],
+    },
+    {
+      id: "dd-04",
+      name: "Double Ka Meetha",
+      description: "Hyderabadi bread pudding soaked in sweetened milk with nuts and saffron.",
+      price: 6.99,
+      tags: ["vegetarian", "nuts"],
+      featured: true,
+    },
+    {
+      id: "dd-05",
+      name: "Mango Lassi",
+      description: "Rich, chilled yogurt drink blended with sweet Alphonso mango pulp.",
+      price: 4.99,
+      tags: ["vegetarian", "glutenFree"],
+    },
+    {
+      id: "dd-06",
+      name: "Sweet Lassi",
+      description: "Traditional chilled yogurt drink sweetened with sugar and cardamom.",
+      price: 3.99,
+      tags: ["vegetarian", "glutenFree"],
+    },
+    {
+      id: "dd-07",
+      name: "Salt Lassi",
+      description: "Refreshing salted yogurt drink with a hint of roasted cumin.",
+      price: 3.99,
+      tags: ["vegetarian", "glutenFree"],
+    },
+    {
+      id: "dd-08",
+      name: "Masala Chai",
+      description: "Spiced Indian tea brewed with ginger, cardamom, and whole milk.",
+      price: 3.49,
+      tags: ["vegetarian", "glutenFree"],
+    },
+    {
+      id: "dd-09",
+      name: "Mango Ice Cream",
+      description: "House-made creamy mango ice cream with real Alphonso mango.",
+      price: 4.99,
+      tags: ["vegetarian", "glutenFree"],
+      newlyAdded: true,
+    },
+    {
+      id: "dd-10",
+      name: "Falooda",
+      description: "Rose-flavored milk dessert drink with vermicelli, basil seeds, and ice cream.",
+      price: 7.99,
+      tags: ["vegetarian", "nuts"],
+      newlyAdded: true,
+    },
+  ],
+};
+
 // ── ALL CATEGORIES (ordered for display) ────────────────────
 export const menuCategories: MenuCategory[] = [
   vegStarters,
@@ -744,6 +875,8 @@ export const menuCategories: MenuCategory[] = [
   breads,
   biryanis,
   riceAndSides,
+  familyFeasts,
+  dessertsAndDrinks,
 ];
 
 // ── FEATURED DISHES (for home page spotlight) ────────────────

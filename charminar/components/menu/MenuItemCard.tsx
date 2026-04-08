@@ -22,6 +22,7 @@ const tagColors: Record<DietaryTag, string> = {
   nuts: "rgba(141,110,99,0.15)",
   spicy: "rgba(232,115,42,0.15)",
   hot: "rgba(198,40,40,0.15)",
+  signature: "rgba(201,162,39,0.15)",
 };
 
 const tagBorders: Record<DietaryTag, string> = {
@@ -31,6 +32,7 @@ const tagBorders: Record<DietaryTag, string> = {
   nuts: "rgba(141,110,99,0.4)",
   spicy: "rgba(232,115,42,0.4)",
   hot: "rgba(198,40,40,0.4)",
+  signature: "rgba(201,162,39,0.5)",
 };
 
 const tagText: Record<DietaryTag, string> = {
@@ -40,6 +42,7 @@ const tagText: Record<DietaryTag, string> = {
   nuts: "#A1887F",
   spicy: "#E8732A",
   hot: "#EF5350",
+  signature: "#E8C97A",
 };
 
 const tagLabel: Record<DietaryTag, string> = {
@@ -49,6 +52,7 @@ const tagLabel: Record<DietaryTag, string> = {
   nuts: "N",
   spicy: "🌶",
   hot: "🔥",
+  signature: "👑",
 };
 
 export default function MenuItemCard({ item }: MenuItemCardProps) {

@@ -18,12 +18,15 @@ function matchesFilter(
   if (filter === "all") return true;
   if (filter === "veg") {
     return categoryType === "veg" || categoryType === "bread" || categoryType === "sides" ||
+      categoryType === "dessert" ||
       (categoryType === "biryani" && item.tags.includes("vegetarian")) ||
-      (categoryType === "biryani" && item.name.toLowerCase().includes("vegetable"));
+      (categoryType === "biryani" && item.name.toLowerCase().includes("vegetable")) ||
+      (categoryType === "feast" && item.tags.includes("vegetarian"));
   }
   if (filter === "non-veg") {
     return categoryType === "non-veg" ||
-      (categoryType === "mixed" && !item.name.toLowerCase().includes("paneer") && !item.name.toLowerCase().includes("zafrani"));
+      (categoryType === "mixed" && !item.name.toLowerCase().includes("paneer") && !item.name.toLowerCase().includes("zafrani")) ||
+      (categoryType === "feast" && !item.tags.includes("vegetarian"));
   }
   return item.tags.includes(filter as DietaryTag);
 }
@@ -35,6 +38,8 @@ const categoryTypeLabels: Record<MenuCategory["type"], string> = {
   biryani: "Biryani",
   sides: "Sides",
   mixed: "Chef's Selection",
+  feast: "Family Style",
+  dessert: "Sweet & Sips",
 };
 
 export default function MenuCategorySection({ category, filter }: MenuCategorySectionProps) {
@@ -60,18 +65,26 @@ export default function MenuCategorySection({ category, filter }: MenuCategorySe
                     ? "rgba(198,40,40,0.1)"
                     : category.type === "biryani"
                     ? "rgba(201,162,39,0.1)"
+                    : category.type === "feast"
+                    ? "rgba(201,162,39,0.12)"
+                    : category.type === "dessert"
+                    ? "rgba(232,143,89,0.1)"
                     : "rgba(201,162,39,0.08)",
                 border:
                   category.type === "veg"
                     ? "1px solid rgba(76,175,80,0.3)"
                     : category.type === "non-veg"
                     ? "1px solid rgba(198,40,40,0.25)"
+                    : category.type === "dessert"
+                    ? "1px solid rgba(232,143,89,0.25)"
                     : "1px solid rgba(201,162,39,0.25)",
                 color:
                   category.type === "veg"
                     ? "#66BB6A"
                     : category.type === "non-veg"
                     ? "#EF5350"
+                    : category.type === "dessert"
+                    ? "#E8A059"
                     : "#E8C97A",
               }}
             >
