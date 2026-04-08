@@ -3,6 +3,7 @@ import "./globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import ScrollProgress from "@/components/effects/ScrollProgress";
+import BackToTop from "@/components/effects/BackToTop";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.charminarsd.com"),
@@ -126,6 +127,7 @@ export default function RootLayout({
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
+        <BackToTop />
       </body>
     </html>
   );
