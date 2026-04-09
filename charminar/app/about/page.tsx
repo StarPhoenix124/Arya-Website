@@ -41,7 +41,7 @@ const milestones = [
   { year: "2012", event: "Catering division launched. First wedding catering for 200 guests. Word spreads." },
   { year: "2015", event: "Expanded to a larger kitchen to meet the growing demand for dum biryani and catering orders." },
   { year: "2019", event: "Recognized as one of San Diego's top Indian restaurants by local food critics and Yelp reviewers." },
-  { year: "2023", event: "Added 8 new menu items including Malai Kofta and Navratan Korma. Menu now 60+ dishes strong." },
+  { year: "2025", event: "Expanded menu to 95+ dishes including new Family Feast combos, Desserts & Drinks. Charminar continues to grow." },
 ];
 
 export default function AboutPage() {
@@ -96,14 +96,55 @@ export default function AboutPage() {
                   className="absolute inset-0 rounded-sm"
                   style={{ background: "radial-gradient(ellipse at 40% 40%, #2A1020 0%, #111113 80%)" }}
                 />
-                <div className="absolute inset-0 flex items-center justify-center opacity-10">
-                  <span
-                    className="text-9xl font-bold text-gold-300"
-                    style={{ fontFamily: "var(--font-playfair)" }}
-                  >
-                    C
-                  </span>
+                {/* Dot grid */}
+                <div
+                  className="absolute inset-0 opacity-[0.06] rounded-sm"
+                  style={{
+                    backgroundImage: "radial-gradient(circle, rgba(201,162,39,0.8) 1px, transparent 1px)",
+                    backgroundSize: "28px 28px",
+                  }}
+                />
+                {/* Charminar silhouette — small variant */}
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <svg viewBox="0 0 300 280" fill="none" className="w-64 h-64 opacity-15" xmlns="http://www.w3.org/2000/svg">
+                    {/* Central tower */}
+                    <rect x="130" y="190" width="40" height="90" fill="rgba(201,162,39,0.6)"/>
+                    <path d="M130 190 Q150 160 170 190Z" fill="rgba(201,162,39,0.6)"/>
+                    <rect x="138" y="120" width="24" height="75" fill="rgba(201,162,39,0.6)"/>
+                    <path d="M138 120 Q150 95 162 120Z" fill="rgba(201,162,39,0.6)"/>
+                    <rect x="143" y="70" width="14" height="55" fill="rgba(201,162,39,0.6)"/>
+                    <ellipse cx="150" cy="67" rx="9" ry="6" fill="rgba(201,162,39,0.6)"/>
+                    <path d="M147 55 L150 38 L153 55Z" fill="rgba(201,162,39,0.6)"/>
+                    <line x1="150" y1="38" x2="150" y2="28" stroke="rgba(201,162,39,0.8)" strokeWidth="1.5"/>
+                    <circle cx="150" cy="27" r="2.5" fill="rgba(201,162,39,0.8)"/>
+                    {/* Left minaret */}
+                    <rect x="74" y="210" width="18" height="70" fill="rgba(201,162,39,0.4)"/>
+                    <ellipse cx="83" cy="206" rx="10" ry="7" fill="rgba(201,162,39,0.4)"/>
+                    <path d="M79 193 L83 176 L87 193Z" fill="rgba(201,162,39,0.4)"/>
+                    <line x1="83" y1="175" x2="83" y2="165" stroke="rgba(201,162,39,0.5)" strokeWidth="1"/>
+                    <circle cx="83" cy="164" r="1.5" fill="rgba(201,162,39,0.5)"/>
+                    {/* Right minaret */}
+                    <rect x="208" y="210" width="18" height="70" fill="rgba(201,162,39,0.4)"/>
+                    <ellipse cx="217" cy="206" rx="10" ry="7" fill="rgba(201,162,39,0.4)"/>
+                    <path d="M213 193 L217 176 L221 193Z" fill="rgba(201,162,39,0.4)"/>
+                    <line x1="217" y1="175" x2="217" y2="165" stroke="rgba(201,162,39,0.5)" strokeWidth="1"/>
+                    <circle cx="217" cy="164" r="1.5" fill="rgba(201,162,39,0.5)"/>
+                    {/* Connecting wall */}
+                    <rect x="40" y="248" width="220" height="32" fill="rgba(201,162,39,0.15)"/>
+                    <path d="M40 248 Q70 236 100 248 Q130 236 150 248 Q170 236 200 248 Q230 236 260 248" stroke="rgba(201,162,39,0.3)" strokeWidth="1" fill="none"/>
+                    {/* Ground glow */}
+                    <ellipse cx="150" cy="278" rx="90" ry="8" fill="rgba(201,162,39,0.05)" filter="url(#aglow)"/>
+                    <defs><filter id="aglow"><feGaussianBlur stdDeviation="4"/></filter></defs>
+                  </svg>
                 </div>
+                {/* Warm amber glow */}
+                <div
+                  className="absolute inset-0 pointer-events-none rounded-sm"
+                  style={{
+                    background: "radial-gradient(ellipse at 50% 55%, rgba(201,162,39,0.06) 0%, transparent 60%)",
+                    animation: "glow-pulse 6s ease-in-out infinite",
+                  }}
+                />
                 {/* Corner decorations */}
                 <div className="absolute top-4 left-4 w-12 h-12 border-t border-l border-gold-500/40" />
                 <div className="absolute bottom-4 right-4 w-12 h-12 border-b border-r border-gold-500/40" />

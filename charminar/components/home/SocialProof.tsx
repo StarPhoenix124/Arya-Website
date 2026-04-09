@@ -9,7 +9,7 @@ const stats = [
   { value: 5000, suffix: "+", label: "Guests Served Monthly" },
   { value: 4.9, suffix: "★", label: "Average Rating", isDecimal: true },
   { value: 15, suffix: "+", label: "Years of Craftsmanship" },
-  { value: 60, suffix: "+", label: "Menu Items" },
+  { value: 95, suffix: "+", label: "Menu Items" },
 ];
 
 const reviews = [

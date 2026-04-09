@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Phone, Mail, MapPin, Clock, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import FadeInView from "@/components/effects/FadeInView";
+import FaqAccordion from "@/components/shared/FaqAccordion";
 
 export const metadata: Metadata = {
   title: "Visit Us",
@@ -226,18 +227,9 @@ export default function ContactPage() {
             </h2>
           </FadeInView>
 
-          <div className="space-y-4">
-            {faq.map((item, i) => (
-              <FadeInView key={item.q} delay={i * 0.07} from="bottom">
-                <div className="menu-card p-6">
-                  <p className="text-cream-200 font-semibold mb-2" style={{ fontFamily: "var(--font-playfair)" }}>
-                    {item.q}
-                  </p>
-                  <p className="text-cream-400/60 text-sm leading-relaxed">{item.a}</p>
-                </div>
-              </FadeInView>
-            ))}
-          </div>
+          <FadeInView delay={0.1}>
+            <FaqAccordion items={faq} />
+          </FadeInView>
         </div>
       </section>
     </>

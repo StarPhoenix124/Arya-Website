@@ -18,15 +18,29 @@ const spiceColors: Record<string, string> = {
   signature: "#C9A227",
 };
 
-// Placeholder food colors per category
-const dishColors = [
-  "from-orange-900/40 to-charcoal-800",
-  "from-amber-900/40 to-charcoal-800",
-  "from-emerald-900/30 to-charcoal-800",
-  "from-red-900/40 to-charcoal-800",
-  "from-orange-900/35 to-charcoal-800",
-  "from-amber-900/50 to-charcoal-800",
+// Placeholder food colors and icons per dish slot
+const dishSlots = [
+  { gradient: "from-orange-900/40 to-charcoal-800", emoji: "🍚", label: "Biryani" },
+  { gradient: "from-amber-900/40 to-charcoal-800", emoji: "🍗", label: "Kebab" },
+  { gradient: "from-emerald-900/30 to-charcoal-800", emoji: "🫛", label: "Paneer" },
+  { gradient: "from-red-900/40 to-charcoal-800", emoji: "🍗", label: "Tandoor" },
+  { gradient: "from-orange-900/35 to-charcoal-800", emoji: "🌶️", label: "Masala" },
+  { gradient: "from-amber-900/50 to-charcoal-800", emoji: "🍖", label: "Biryani" },
 ];
+
+function FoodSVGPlate({ accent }: { accent: string }) {
+  return (
+    <svg viewBox="0 0 100 100" fill="none" className="w-20 h-20 opacity-30" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="50" cy="62" rx="36" ry="10" fill={accent} opacity="0.08" />
+      <ellipse cx="50" cy="52" rx="30" ry="26" fill={accent} opacity="0.05" stroke={accent} strokeWidth="0.5" strokeOpacity="0.2" />
+      <ellipse cx="50" cy="50" rx="22" ry="19" fill={accent} opacity="0.07" stroke={accent} strokeWidth="0.5" strokeOpacity="0.15" />
+      <path d="M35 42c3-6 8-10 15-10s12 4 15 10" stroke={accent} strokeWidth="0.5" strokeOpacity="0.2" fill="none" />
+      <circle cx="44" cy="44" r="2.5" fill={accent} opacity="0.15" />
+      <circle cx="56" cy="42" r="2" fill={accent} opacity="0.12" />
+      <circle cx="50" cy="38" r="1.5" fill={accent} opacity="0.1" />
+    </svg>
+  );
+}
 
 export default function FeaturedDishes() {
   return (
@@ -60,22 +74,17 @@ export default function FeaturedDishes() {
                 whileHover={{ scale: 1.02 }}
                 transition={{ type: "spring", stiffness: 300, damping: 20 }}
               >
-                {/* Image area (swap with real img when assets available) */}
+                {/* Image area */}
                 <div
-                  className={`relative h-52 bg-gradient-to-br ${dishColors[i % dishColors.length]} overflow-hidden`}
+                  className={`relative h-52 bg-gradient-to-br ${dishSlots[i % dishSlots.length].gradient} overflow-hidden`}
                 >
-                  {/* Placeholder visual — warm gradient w/ name */}
-                  <div className="absolute inset-0 flex items-center justify-center opacity-20">
-                    <span
-                      className="text-5xl font-bold text-gold-300"
-                      style={{ fontFamily: "var(--font-playfair)" }}
-                    >
-                      {dish.name.slice(0, 2).toUpperCase()}
+                  {/* Centred plate SVG + emoji */}
+                  <div className="absolute inset-0 flex items-center justify-center flex-col gap-1">
+                    <FoodSVGPlate accent={spiceColors[dish.tags[0]] ?? "#C9A227"} />
+                    <span className="text-4xl opacity-20 group-hover:opacity-30 transition-opacity duration-500">
+                      {dishSlots[i % dishSlots.length].emoji}
                     </span>
                   </div>
-
-                  {/* Real image goes here */}
-                  {/* <Image src={`/images/dishes/${dish.id}.jpg`} alt={dish.name} fill className="object-cover" /> */}
 
                   {/* Steam on hover */}
                   <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-500">

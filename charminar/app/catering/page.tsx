@@ -48,7 +48,7 @@ const packages = [
 ];
 
 const whyUs = [
-  "Authentic Hyderabadi recipes — no shortcuts, no shortcuts",
+  "Authentic Hyderabadi recipes — no shortcuts, no compromises",
   "Experienced team that has catered 500+ events",
   "Full setup and cleanup — stress-free experience for you",
   "Custom menus to suit dietary needs and preferences",
